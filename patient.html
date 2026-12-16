@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F2A4A">
+<title>عيادة د. هشام الحناوي</title>
+<style>
+:root{
+  --navy:#0F2A4A; --blue:#1765A5; --blue-2:#2E86C8; --ink:#12263A; --muted:#5C728A;
+  --bg:#EEF4FA; --card:#FFFFFF; --line:#DCE8F3; --ok:#1E8E62; --warn:#B4761A; --danger:#A52D38;
+  --radius:18px; --shadow:0 6px 22px rgba(16,42,74,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55;
+  font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:contain;
+}
+button{font-family:inherit}
+h1,h2,h3,h4,p{margin:0}
+.appbar{
+  background:linear-gradient(160deg,#0F2A4A 0%,#164C7E 60%,#1765A5 100%);
+  color:#fff; padding:calc(14px + env(safe-area-inset-top)) 16px 18px;
+  border-radius:0 0 24px 24px; position:sticky; top:0; z-index:30;
+  box-shadow:0 8px 24px rgba(15,42,74,.18);
+}
+.appbar-row{display:flex;align-items:center;gap:12px}
+.appbar img{width:46px;height:46px;border-radius:14px;object-fit:cover;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.appbar .who{display:flex;flex-direction:column;min-width:0}
+.appbar strong{font-size:17px;font-weight:700;letter-spacing:.2px}
+.appbar small{font-size:12.5px;opacity:.86}
+.appbar .spacer{flex:1}
+.iconbtn{
+  width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;
+  display:grid;place-items:center;cursor:pointer
+}
+.iconbtn:active{transform:scale(.96)}
+main{padding:16px 16px 8px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);border:1px solid #E7F0F8;margin-bottom:14px}
+.card.tight{padding:14px}
+.hero{background:linear-gradient(150deg,#FFFFFF 0%,#F7FBFF 100%)}
+.hero h1{font-size:20px;line-height:1.4;font-weight:800;color:var(--navy);margin-bottom:6px}
+.hero p{color:var(--muted);font-size:14.5px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;
+  border:0;border-radius:15px;background:linear-gradient(180deg,#1E77BD,#155C99);color:#fff;
+  font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(23,101,165,.28);
+  padding:12px 16px;
+}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid #CBDCEB;box-shadow:none}
+.btn.wa{background:linear-gradient(180deg,#25A85E,#128C4A);box-shadow:0 8px 18px rgba(18,140,74,.28)}
+.btn.small{min-height:46px;font-size:15px;border-radius:13px}
+.btn-row{display:flex;gap:10px}
+.btn-row .btn{flex:1}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.section-title h2{font-size:16.5px;color:var(--navy);font-weight:800}
+.section-title button{background:0;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:13.5px}
+.avatar{width:56px;height:56px;border-radius:16px;object-fit:cover;background:#E8F1F9;border:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill.pending{background:#FFF4E0;color:#8A5A05}
+.pill.ok{background:#E4F6EC;color:#146B49}
+.pill.info{background:#E7F1FB;color:#14547F}
+.branch{border:1.5px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px;background:#fff;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.branch:active{background:#F7FBFF}
+.branch.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,101,165,.12);background:#F6FBFF}
+.branch .dot{width:20px;height:20px;border-radius:50%;border:2px solid #C3D6E6;flex:0 0 auto;margin-top:3px;display:grid;place-items:center}
+.branch.sel .dot{border-color:var(--blue)}
+.branch.sel .dot:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.branch h3{font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.branch p{font-size:13px;color:var(--muted)}
+.branch .hours{font-size:12.5px;color:#3C6E96;font-weight:700;margin-top:4px;white-space:pre-line}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:9px 4px;text-align:center;cursor:pointer}
+.day.sel{border-color:var(--blue);background:#F1F8FE;box-shadow:0 0 0 3px rgba(23,101,165,.1)}
+.day b{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.day span{display:block;font-size:17px;font-weight:800;color:var(--navy);line-height:1.2}
+.day.sel b,.day.sel span{color:var(--blue)}
+label.fld{display:block;margin-bottom:12px}
+label.fld > span{display:block;font-size:13.5px;font-weight:700;color:#2B4A66;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=date],textarea{
+  width:100%;min-height:52px;border:1.5px solid #D3E2EF;border-radius:13px;padding:12px 14px;
+  font-size:16px;font-family:inherit;background:#fff;color:var(--ink)
+}
+input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,101,165,.12)}
+textarea{min-height:88px;resize:vertical}
+.err{color:var(--danger);font-size:13.5px;font-weight:700;margin-top:8px;display:none}
+.err.on{display:block}
+.progress{height:6px;background:#DCE8F3;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#2E86C8,#1765A5);border-radius:99px;transition:width .25s}
+.step-count{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.summary{border:1px dashed #C9DBEA;border-radius:14px;padding:12px;background:#F8FBFE;margin-bottom:14px}
+.summary div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14.5px}
+.summary div span:first-child{color:var(--muted)}
+.summary div span:last-child{font-weight:700;color:var(--navy);text-align:left}
+.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px
+}
+.tabs button{background:0;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#7C93A9;font-size:11.5px;font-weight:700;padding:4px 0;cursor:pointer}
+.tabs button.on{color:var(--blue)}
+.tabs svg{width:23px;height:23px}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty .big{font-size:34px;margin-bottom:8px}
+.thanks{text-align:center;padding:8px 4px 4px}
+.thanks .tick{width:78px;height:78px;border-radius:50%;background:#E4F6EC;color:var(--ok);display:grid;place-items:center;margin:0 auto 14px;font-size:40px;font-weight:800}
+.thanks h1{font-size:21px;color:var(--navy);font-weight:800;margin-bottom:6px}
+.thanks p{color:var(--muted);font-size:14.5px;max-width:340px;margin:0 auto}
+.note{font-size:12.5px;color:#7A8FA3;text-align:center;margin:10px 4px 0;line-height:1.6}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.linkbtn{background:0;border:0;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer;padding:6px 0}
+.fadein{animation:fi .22s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-row">
+    <img src="assets/logo.jpg" alt="شعار العيادة">
+    <div class="who">
+      <strong>د. هشام الحناوي</strong>
+      <small>جراحة العظام والكسور وتشوهات الأطفال</small>
+    </div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="callBtn" aria-label="اتصال بالعيادة">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    الرئيسية
+  </button>
+  <button data-tab="book">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18M12 14v5M9.5 16.5h5"/></svg>
+    احجز موعد
+  </button>
+  <button data-tab="mine">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v0H7v0a2 2 0 0 1 2-2z"/><rect x="5" y="6" width="14" height="16" rx="2"/><path d="M9 12h6M9 16h4"/></svg>
+    طلباتي
+  </button>
+  <button data-tab="clinics">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    العيادات
+  </button>
+</nav>
+
+<script>
+"use strict";
+
+/* ============================================================
+   إعدادات
+   ============================================================ */
+var CFG = {
+  supabaseUrl: "https://jwiaroubclvlbcyascth.supabase.co",
+  supabaseKey: "sb_publishable_fBGDwJQfJ2fqnlkCj02qyA_tyTVcj5R",
+  // "try" = يجرّب إرسال الطلب لقاعدة بيانات العيادة، ولو الاتصال مرفوض
+  // يكمل الطلب على واتساب العيادة بدون ما يضيع.
+  dbMode: "try",
+  bookingPhone: "201002672236",     // واتساب الحجز
+  bookingPhoneLocal: "01002672236",
+  callPhone: "01002672236"          // عيادة السيوف
+};
+
+/* بيانات العيادات كما هي منشورة على موقع العيادة */
+var BRANCHES = [
+  {id:1, name:"عيادات الأطباء - السيوف", area:"الإسكندرية · السيوف",
+   address:"أمام قرية عبد الوهاب للمشويات، فوق قطونيل، برج الأطباء",
+   hours:"السبت والاثنين 7:00 إلى 9:00 مساءً\nالخميس والأحد 3:00 إلى 5:00 مساءً", phone:"01002672236"},
+  {id:2, name:"مستشفى سيتي", area:"الإسكندرية",
+   address:"يرجى تأكيد العنوان عند الحجز",
+   hours:"السبت 9:00 مساءً\nالخميس 12:00 إلى 2:00 ظهرًا", phone:"16911"},
+  {id:3, name:"مركز جراحة العظام - فيكتوريا", area:"الإسكندرية · فيكتوريا",
+   address:"شارع الجلاء، أمام معامل صفوت شاكر",
+   hours:"الثلاثاء 6:00 إلى 9:00 مساءً", phone:"01011472504"},
+  {id:4, name:"المركز الطبي الجديد - سموحة", area:"الإسكندرية · سموحة",
+   address:"أمام مديرية الأمن",
+   hours:"الخميس 9:00 إلى 11:00 صباحًا", phone:"15853"},
+  {id:5, name:"مستشفى عقبة بن نافع", area:"الإسكندرية · شارع 45",
+   address:"",
+   hours:"الثلاثاء 9:30 مساءً", phone:"01144477718"},
+  {id:6, name:"مركز د. سعيد عرابي - إدكو", area:"البحيرة · إدكو",
+   address:"مواعيد الحجز تحتاج تأكيدًا من العيادة",
+   hours:"للاستفسار تواصل مع العيادة", phone:"01002672236"}
+];
+
+var DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+var state = {tab:"home", step:1, branchId:null, date:"", name:"", phone:"", note:"", lastRequest:null};
+var view = document.getElementById("view");
+
+/* ============================================================
+   أدوات
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function h(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function branchById(id){
+  for(var i=0;i<BRANCHES.length;i++) if(BRANCHES[i].id === Number(id)) return BRANCHES[i];
+  return null;
+}
+function isoDate(d){
+  var m = d.getMonth()+1, day = d.getDate();
+  return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;
+}
+function parseISO(s){
+  var p = String(s).split("-");
+  return new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+}
+function fmtDate(s){
+  if(!s) return "";
+  var d = parseISO(s);
+  if(isNaN(d.getTime())) return s;
+  return DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
+}
+function normPhone(raw){
+  var p = String(raw||"").replace(/[^\d+]/g,"");
+  if(p.indexOf("+20") === 0) p = "0" + p.slice(3);
+  else if(p.indexOf("0020") === 0) p = "0" + p.slice(4);
+  else if(p.indexOf("20") === 0 && p.length === 12) p = "0" + p.slice(2);
+  return p;
+}
+function validPhone(p){ return /^01[0125][0-9]{8}$/.test(p); }
+function toast(msg){
+  var t = h("div", "note");
+  t.style.cssText = "position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));right:16px;left:16px;background:#12263A;color:#fff;padding:12px 14px;border-radius:12px;z-index:90;text-align:center;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 2600);
+}
+
+/* ============================================================
+   التخزين المحلي
+   ============================================================ */
+var LS = {
+  get: function(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function myRequests(){ return LS.get("clinic_requests", []); }
+function saveRequest(r){
+  var all = myRequests();
+  all.unshift(r);
+  LS.set("clinic_requests", all.slice(0, 40));
+}
+
+/* ============================================================
+   جلسة المريض على قاعدة بيانات العيادة
+   ============================================================ */
+var AUTH = {access:"", refresh:"", exp:0};
+
+function loadSession(){
+  var s = LS.get("clinic_session", null);
+  if(s && s.refresh){ AUTH.access = s.access || ""; AUTH.refresh = s.refresh; AUTH.exp = s.exp || 0; }
+}
+function saveSession(a){
+  AUTH.access = a.access_token || "";
+  AUTH.refresh = a.refresh_token || AUTH.refresh;
+  AUTH.exp = Date.now() + ((a.expires_in || 3600) - 60) * 1000;
+  LS.set("clinic_session", AUTH);
+}
+function clearSession(){ AUTH = {access:"", refresh:"", exp:0}; try{ localStorage.removeItem("clinic_session"); }catch(e){} }
+
+function sbFetch(path, opts){
+  opts = opts || {};
+  var headers = { apikey: CFG.supabaseKey };
+  if(AUTH.access) headers.Authorization = "Bearer " + AUTH.access;
+  for(var k in (opts.headers||{})) headers[k] = opts.headers[k];
+  var init = { method: opts.method || "GET", headers: headers, cache: "no-store" };
+  if(opts.body !== undefined) init.body = opts.body;
+  return fetch(CFG.supabaseUrl + path, init);
+}
+
+function ensureSession(){
+  if(AUTH.access && Date.now() < AUTH.exp) return Promise.resolve(true);
+  if(AUTH.refresh){
+    return sbFetch("/auth/v1/token?grant_type=refresh_token", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ refresh_token: AUTH.refresh })
+    }).then(function(r){
+      if(!r.ok) throw new Error("refresh");
+      return r.json();
+    }).then(function(a){ saveSession(a); return true; })
+    .catch(function(){ clearSession(); return anonSignup(); });
+  }
+  return anonSignup();
+}
+
+function anonSignup(){
+  return sbFetch("/auth/v1/signup", {
+    method:"POST", headers:{"Content-Type":"application/json"}, body: "{}"
+  }).then(function(r){
+    if(!r.ok) throw new Error("signup");
+    return r.json();
+  }).then(function(a){
+    if(!a || !a.access_token) throw new Error("signup");
+    saveSession(a);
+    return true;
+  });
+}
+
+/* ============================================================
+   إرسال الطلب
+   ============================================================ */
+function postBooking(payload){
+  return sbFetch("/rest/v1/appointments", {
+    method:"POST",
+    headers:{"Content-Type":"application/json", "Prefer":"return=representation"},
+    body: JSON.stringify(payload)
+  }).then(function(r){
+    if(r.status === 401 || r.status === 403){
+      return {ok:false, reason:"rls", status:r.status};
+    }
+    if(!r.ok){
+      return r.text().then(function(txt){
+        var code = "";
+        try { code = (JSON.parse(txt) || {}).code || ""; } catch(e){}
+        return {ok:false, reason: code === "PGRST204" ? "column" : "error", status:r.status, body:txt.slice(0,200)};
+      });
+    }
+    return r.json().then(function(rows){
+      return {ok:true, id: (rows && rows[0] && rows[0].id) || null};
+    });
+  });
+}
+
+function submitRequest(){
+  var b = branchById(state.branchId);
+  var payload = {
+    patient_name: state.name,
+    phone: state.phone,
+    branch_id: Number(state.branchId),
+    appointment_date: state.date
+  };
+  if(CFG.dbMode !== "try") return Promise.resolve({ok:false, reason:"off"});
+
+  return ensureSession().then(function(){
+    return postBooking(payload);
+  }).then(function(res){
+    if(!res.ok && res.reason === "column"){
+      // قاعدة البيانات لا تحتوي عمود الملاحظة، نكمل بالبيانات الأساسية
+      return postBooking(payload);
+    }
+    return res;
+  }).catch(function(){ return {ok:false, reason:"network"}; });
+}
+
+function whatsappUrl(r){
+  var b = branchById(r.branchId);
+  var lines = [
+    "طلب حجز موعد",
+    "الاسم: " + r.name,
+    "الموبايل: " + r.phone,
+    "العيادة: " + (b ? b.name : ""),
+    "التاريخ المطلوب: " + fmtDate(r.date)
+  ];
+  if(r.note) lines.push("ملاحظة: " + r.note);
+  lines.push("(الطلب من تطبيق العيادة)");
+  return "https://wa.me/" + CFG.bookingPhone + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+
+/* ============================================================
+   واجهات
+   ============================================================ */
+function setTab(tab){
+  state.tab = tab;
+  var btns = document.querySelectorAll("#tabs button");
+  for(var i=0;i<btns.length;i++){
+    btns[i].className = btns[i].getAttribute("data-tab") === tab ? "on" : "";
+  }
+}
+function clearView(){ view.replaceChildren(); }
+
+function renderHome(){
+  clearView();
+  var hero = h("section","card hero fadein");
+  hero.appendChild(h("h1","", "احجز موعدك من موبايلك"));
+  hero.appendChild(h("p","", "اختار العيادة واليوم، وفريق العيادة يبعتلك تأكيد الميعاد على واتساب."));
+  var b = h("button","btn","");
+  b.style.marginTop = "14px";
+  b.appendChild(h("span","", "طلب حجز جديد"));
+  b.onclick = function(){ startBooking(); };
+  hero.appendChild(b);
+  view.appendChild(hero);
+
+  var doc = h("section","card fadein");
+  var row = h("div","row");
+  var img = h("img","avatar");
+  img.src = "assets/doctor.jpg"; img.alt = "صورة الدكتور";
+  row.appendChild(img);
+  var info = h("div","grow");
+  info.appendChild(h("h3","", "د. هشام الحناوي"));
+  var sub = h("p", "muted", "أخصائي جراحة العظام والكسور وتشوهات الأطفال");
+  info.appendChild(sub);
+  row.appendChild(info);
+  doc.appendChild(row);
+  var dl = h("div","divider"); doc.appendChild(dl);
+  var quick = h("div","btn-row");
+  var callBtn = h("button","btn ghost small","اتصال بالعيادة");
+  callBtn.onclick = function(){ window.location.href = "tel:" + CFG.callPhone; };
+  var waBtn = h("button","btn small wa","واتساب الحجز");
+  waBtn.onclick = function(){ window.location.href = "https://wa.me/" + CFG.bookingPhone; };
+  quick.appendChild(callBtn); quick.appendChild(waBtn);
+  doc.appendChild(quick);
+  view.appendChild(doc);
+
+  var title = h("div","section-title");
+  title.appendChild(h("h2","", "عيادات الكشف"));
+  var more = h("button","", "الكل");
+  more.onclick = function(){ setTab("clinics"); renderClinics(); };
+  title.appendChild(more);
+  view.appendChild(title);
+
+  BRANCHES.slice(0,3).forEach(function(br){
+    view.appendChild(branchCard(br, false, null));
+  });
+
+  var n = h("p", "note", "المواعيد المعروضة للاسترشاد. التأكيد النهائي من فريق العيادة على واتساب.");
+  view.appendChild(n);
+}
+
+function branchCard(br, selectable, onpick){
+  var c = h("div","branch" + (selectable && state.branchId === br.id ? " sel" : ""));
+  if(selectable) c.appendChild(h("div","dot"));
+  var body = h("div","grow");
+  body.appendChild(h("h3","", br.name));
+  body.appendChild(h("p","", br.area + (br.address ? " · " + br.address : "")));
+  if(br.hours) body.appendChild(h("p", "hours", br.hours));
+  c.appendChild(body);
+  if(selectable && onpick){
+    c.onclick = function(){ onpick(br.id); };
+  } else {
+    var call = h("button","iconbtn","");
+    call.style.background = "#E7F1FB"; call.style.color = "#1765A5";
+    call.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+    call.onclick = function(ev){ ev.stopPropagation(); window.location.href = "tel:" + br.phone; };
+    c.appendChild(call);
+  }
+  return c;
+}
+
+function renderClinics(){
+  clearView();
+  var head = h("section","card fadein");
+  head.appendChild(h("h1","", "أماكن الكشف"));
+  head.lastChild.style.cssText = "font-size:19px;font-weight:800;color:#0F2A4A;margin-bottom:4px";
+  head.appendChild(h("p", "muted", "اختار المكان الأقرب لك واتصل للحجز، أو ابعت طلب من التطبيق."));
+  view.appendChild(head);
+  BRANCHES.forEach(function(br){ view.appendChild(branchCard(br, false, null)); });
+  view.appendChild(h("p", "note", "مواعيد الحجز قابلة للتغيير. يُرجى التأكيد قبل التوجه للعيادة."));
+}
+
+var STATUS_AR = {
+  pending:["pending","بانتظار التأكيد"],
+  confirmed:["ok","مؤكد"],
+  cancelled:["pending","ملغي"],
+  completed:["info","تم الكشف"],
+  sent:["info","اتبعت على واتساب"]
+};
+
+function statusPill(st){
+  var m = STATUS_AR[st] || STATUS_AR.pending;
+  return h("span","pill " + m[0], m[1]);
+}
+
+function fetchMine(){
+  if(CFG.dbMode !== "try") return Promise.resolve([]);
+  return ensureSession().then(function(){
+    return sbFetch("/rest/v1/appointments?select=*,branches(name)&order=created_at.desc&limit=20");
+  }).then(function(r){
+    return r.ok ? r.json() : [];
+  }).catch(function(){ return []; });
+}
+
+function requestCard(o){
+  var c = h("section","card fadein");
+  var top = h("div","row");
+  var g = h("div","grow");
+  var t = h("h3","", o.title);
+  t.style.cssText = "font-size:15.5px;font-weight:800;color:#0F2A4A";
+  g.appendChild(t);
+  g.appendChild(h("p", "muted", o.sub));
+  top.appendChild(g);
+  top.appendChild(statusPill(o.status));
+  c.appendChild(top);
+  if(o.time){
+    var line = h("p", "hours", "الميعاد: " + o.time);
+    c.appendChild(line);
+  }
+  if(o.resend){
+    var wa = h("button","btn small ghost","");
+    wa.style.marginTop = "12px";
+    wa.textContent = "إعادة إرسال على واتساب";
+    wa.onclick = function(){ window.location.href = whatsappUrl(o.resend); };
+    c.appendChild(wa);
+  }
+  return c;
+}
+
+function renderMine(){
+  clearView();
+  var head = h("section","card fadein");
+  head.appendChild(h("h1","", "طلباتي"));
+  head.lastChild.style.cssText = "font-size:19px;font-weight:800;color:#0F2A4A;margin-bottom:4px";
+  head.appendChild(h("p", "muted", "طلبات الحجز اللي بعتها من التطبيق، وحالة كل طلب من العيادة."));
+  var refresh = h("button","btn ghost small","");
+  refresh.style.marginTop = "12px";
+  refresh.textContent = "تحديث الحالة";
+  refresh.onclick = function(){ renderMine(); };
+  head.appendChild(refresh);
+  view.appendChild(head);
+
+  var box = h("div");
+  view.appendChild(box);
+  var local = myRequests();
+  drawMine(box, local, null);
+  fetchMine().then(function(rows){ drawMine(box, local, rows); });
+}
+
+function drawMine(box, local, dbRows){
+  box.replaceChildren();
+  var cards = [];
+
+  if(dbRows){
+    dbRows.forEach(function(r){
+      var name = (r.branches && r.branches.name) ? r.branches.name : ((branchById(r.branch_id) || {}).name || "عيادة");
+      cards.push({
+        title: name,
+        sub: fmtDate(r.appointment_date) + " · " + (r.patient_name || ""),
+        status: r.status || "pending",
+        time: r.appointment_time ? String(r.appointment_time).slice(0,5) : ""
+      });
+    });
+    local.forEach(function(l){
+      if(l.channel === "whatsapp"){
+        cards.push({
+          title: (branchById(l.branchId) || {}).name || "عيادة",
+          sub: fmtDate(l.date) + " · " + l.name,
+          status: "sent",
+          resend: l
+        });
+      }
+    });
+  } else {
+    local.forEach(function(l){
+      cards.push({
+        title: (branchById(l.branchId) || {}).name || "عيادة",
+        sub: fmtDate(l.date) + " · " + l.name,
+        status: l.status === "sent" ? "sent" : "pending",
+        resend: l.status === "sent" ? l : null
+      });
+    });
+  }
+
+  if(!cards.length){
+    var e = h("div","card empty fadein");
+    e.appendChild(h("div","big","📋"));
+    e.appendChild(h("p","", "لا يوجد طلبات بعد"));
+    var b = h("button","btn small","");
+    b.style.marginTop = "14px";
+    b.textContent = "اطلب حجز";
+    b.onclick = function(){ startBooking(); };
+    e.appendChild(b);
+    box.appendChild(e);
+    return;
+  }
+
+  cards.forEach(function(o){ box.appendChild(requestCard(o)); });
+  box.appendChild(h("p", "note", dbRows ? "التأكيد النهائي من فريق العيادة على واتساب." : "جاري تحديث الحالة…"));
+}
+
+/* ============================================================
+   خطوات الحجز
+   ============================================================ */
+function startBooking(){
+  state.step = 1; state.branchId = null; state.date = ""; state.name = ""; state.phone = ""; state.note = "";
+  setTab("book");
+  renderBook();
+}
+
+function renderBook(){
+  clearView();
+  var wrap = h("div","fadein");
+
+  var bar = h("div","progress");
+  var fill = h("i");
+  fill.style.width = ((state.step-1)/2*100) + "%";
+  bar.appendChild(fill);
+  wrap.appendChild(bar);
+
+  var cnt = h("div", "step-count", "خطوة " + state.step + " من 3");
+  wrap.appendChild(cnt);
+
+  if(state.step === 1){
+    var c1 = h("section","card");
+    c1.appendChild(h("h2","", "اختار العيادة"));
+    c1.lastChild.style.cssText = "font-size:17px;font-weight:800;color:#0F2A4A;margin-bottom:12px";
+    BRANCHES.forEach(function(br){
+      c1.appendChild(branchCard(br, true, function(id){
+        state.branchId = id;
+        renderBook();
+      }));
+    });
+    wrap.appendChild(c1);
+    var b1 = h("button","btn","");
+    b1.textContent = "التالي";
+    b1.disabled = !state.branchId;
+    b1.onclick = function(){ state.step = 2; renderBook(); };
+    wrap.appendChild(b1);
+  }
+
+  if(state.step === 2){
+    var c2 = h("section","card");
+    c2.appendChild(h("h2","", "اختار اليوم المناسب"));
+    c2.lastChild.style.cssText = "font-size:17px;font-weight:800;color:#0F2A4A;margin-bottom:6px";
+    var br2 = branchById(state.branchId);
+    c2.appendChild(h("p", "muted", (br2 ? br2.name : "") + (br2 && br2.hours ? " · " + br2.hours.split("\n").join(" · ") : "")));
+
+    var grid = h("div","days");
+    grid.style.marginTop = "14px";
+    var today = new Date();
+    for(var i=0;i<8;i++){
+      (function(i){
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
+        var iso = isoDate(d);
+        var cell = h("div","day" + (state.date === iso ? " sel" : ""));
+        var label = i === 0 ? "النهارده" : (i === 1 ? "بكرة" : DAYS[d.getDay()]);
+        cell.appendChild(h("b","", label));
+        cell.appendChild(h("span","", String(d.getDate()) + "/" + (d.getMonth()+1)));
+        cell.onclick = function(){ state.date = iso; renderBook(); };
+        grid.appendChild(cell);
+      })(i);
+    }
+    c2.appendChild(grid);
+
+    var other = h("div");
+    other.style.marginTop = "14px";
+    var lbl = h("label","fld");
+    lbl.appendChild(h("span","", "أو اختار تاريخ آخر"));
+    var di = document.createElement("input");
+    di.type = "date";
+    di.min = isoDate(today);
+    di.value = state.date || "";
+    di.onchange = function(){ state.date = di.value; renderBook(); };
+    lbl.appendChild(di);
+    other.appendChild(lbl);
+    c2.appendChild(other);
+    wrap.appendChild(c2);
+
+    var row2 = h("div","btn-row");
+    var back2 = h("button","btn ghost","");
+    back2.textContent = "رجوع";
+    back2.onclick = function(){ state.step = 1; renderBook(); };
+    var next2 = h("button","btn","");
+    next2.textContent = "التالي";
+    next2.disabled = !state.date;
+    next2.onclick = function(){ state.step = 3; renderBook(); };
+    row2.appendChild(back2); row2.appendChild(next2);
+    wrap.appendChild(row2);
+  }
+
+  if(state.step === 3){
+    var c3 = h("section","card");
+    c3.appendChild(h("h2","", "بياناتك"));
+    c3.lastChild.style.cssText = "font-size:17px;font-weight:800;color:#0F2A4A;margin-bottom:12px";
+
+    var f1 = h("label","fld");
+    f1.appendChild(h("span","", "اسم المريض"));
+    var ni = document.createElement("input");
+    ni.type = "text"; ni.value = state.name; ni.placeholder = "الاسم بالكامل";
+    ni.oninput = function(){ state.name = ni.value; checkReady(); };
+    f1.appendChild(ni);
+    c3.appendChild(f1);
+
+    var f2 = h("label","fld");
+    f2.appendChild(h("span","", "رقم الموبايل"));
+    var pi = document.createElement("input");
+    pi.type = "tel"; pi.inputMode = "numeric"; pi.value = state.phone; pi.placeholder = "01xxxxxxxxx";
+    pi.oninput = function(){ state.phone = pi.value; checkReady(); };
+    f2.appendChild(pi);
+    c3.appendChild(f2);
+
+    var f3 = h("label","fld");
+    f3.appendChild(h("span","", "سبب الزيارة (اختياري)"));
+    var ti = document.createElement("textarea");
+    ti.value = state.note; ti.placeholder = "مثال: طفل عنده تقوس في الرجل، أو ألم في الركبة";
+    ti.oninput = function(){ state.note = ti.value; };
+    f3.appendChild(ti);
+    c3.appendChild(f3);
+
+    var err = h("p", "err", "اكتب الاسم ورقم موبايل صحيح");
+    c3.appendChild(err);
+
+    var b3 = branchById(state.branchId);
+    var sum = h("div","summary");
+    var s1 = h("div"); s1.appendChild(h("span","", "العيادة")); s1.appendChild(h("span","", b3 ? b3.name : "")); sum.appendChild(s1);
+    var s2 = h("div"); s2.appendChild(h("span","", "التاريخ")); s2.appendChild(h("span","", fmtDate(state.date))); sum.appendChild(s2);
+    c3.appendChild(sum);
+    wrap.appendChild(c3);
+
+    var row3 = h("div","btn-row");
+    var back3 = h("button","btn ghost","");
+    back3.textContent = "رجوع";
+    back3.onclick = function(){ state.step = 2; renderBook(); };
+    var send3 = h("button","btn","");
+    send3.textContent = "إرسال الطلب";
+    send3.id = "sendBtn";
+    send3.disabled = !(state.name.trim().length > 2 && validPhone(normPhone(state.phone)));
+    send3.onclick = function(){
+      state.phone = normPhone(state.phone);
+      if(state.name.trim().length < 3 || !validPhone(state.phone)){
+        err.className = "err on";
+        return;
+      }
+      send3.disabled = true;
+      send3.textContent = "جاري الإرسال…";
+      doSubmit();
+    };
+    row3.appendChild(back3); row3.appendChild(send3);
+    wrap.appendChild(row3);
+
+    function checkReady(){
+      var ok = state.name.trim().length > 2 && validPhone(normPhone(state.phone));
+      var btn = $("sendBtn");
+      if(btn) btn.disabled = !ok;
+      if(ok) err.className = "err";
+    }
+  }
+
+  view.appendChild(wrap);
+  view.appendChild(h("p", "note", "بياناتك تُستخدم لتأكيد الميعاد فقط."));
+}
+
+function doSubmit(){
+  var req = {
+    name: state.name.trim(),
+    phone: normPhone(state.phone),
+    branchId: Number(state.branchId),
+    date: state.date,
+    note: state.note.trim(),
+    createdAt: Date.now()
+  };
+  submitRequest().then(function(res){
+    req.status = res.ok ? "pending" : "sent";
+    req.queueId = res.id || null;
+    req.channel = res.ok ? "clinic" : "whatsapp";
+    saveRequest(req);
+    state.lastRequest = req;
+    renderDone(req, res);
+  });
+}
+
+function renderDone(req, res){
+  clearView();
+  setTab("book");
+  var b = branchById(req.branchId);
+  var c = h("section","card thanks fadein");
+  var tick = h("div", "tick", res.ok ? "✓" : "↗");
+  c.appendChild(tick);
+  c.appendChild(h("h1","", res.ok ? "تم إرسال طلبك للعيادة" : "طلبك جاهز على واتساب"));
+
+  var p = h("p","");
+  p.textContent = res.ok
+    ? "فريق العيادة هيبعتلك تأكيد الميعاد على واتساب. الطلب مسجل باسم " + req.name + "."
+    : "اضغط الزر تحت وهيفتح واتساب العيادة والرسالة مكتوبة بكل بياناتك. ابعت الرسالة ويوصلك التأكيد.";
+  c.appendChild(p);
+
+  var sum = h("div","summary");
+  sum.style.marginTop = "16px";
+  var s1 = h("div"); s1.appendChild(h("span","", "العيادة")); s1.appendChild(h("span","", b ? b.name : "")); sum.appendChild(s1);
+  var s2 = h("div"); s2.appendChild(h("span","", "التاريخ")); s2.appendChild(h("span","", fmtDate(req.date))); sum.appendChild(s2);
+  var s3 = h("div"); s3.appendChild(h("span","", "الموبايل")); s3.appendChild(h("span","", req.phone)); sum.appendChild(s3);
+  c.appendChild(sum);
+
+  var wa = h("button","btn wa","");
+  wa.style.marginTop = "16px";
+  wa.textContent = res.ok ? "تأكيد على واتساب" : "ابعت الطلب على واتساب";
+  wa.onclick = function(){ window.location.href = whatsappUrl(req); };
+  c.appendChild(wa);
+
+  var home = h("button","btn ghost small","");
+  home.style.marginTop = "10px";
+  home.textContent = "رجوع للرئيسية";
+  home.onclick = function(){ setTab("home"); renderHome(); };
+  c.appendChild(home);
+
+  view.appendChild(c);
+  view.appendChild(h("p", "note", "لو اتأخر التأكيد، كلم العيادة على " + CFG.bookingPhoneLocal + "."));
+}
+
+/* ============================================================
+   التنقل
+   ============================================================ */
+function route(tab){
+  setTab(tab);
+  try { if(history.replaceState) history.replaceState(null, "", "#" + tab); } catch(e){}
+  if(tab === "home") renderHome();
+  else if(tab === "book") renderBook();
+  else if(tab === "mine") renderMine();
+  else if(tab === "clinics") renderClinics();
+  window.scrollTo(0,0);
+}
+
+document.getElementById("tabs").addEventListener("click", function(ev){
+  var btn = ev.target.closest ? ev.target.closest("button") : null;
+  if(!btn) return;
+  var tab = btn.getAttribute("data-tab");
+  if(tab === "book" && state.tab !== "book") { startBooking(); window.scrollTo(0,0); return; }
+  route(tab);
+});
+
+document.getElementById("callBtn").onclick = function(){
+  window.location.href = "tel:" + CFG.callPhone;
+};
+
+loadSession();
+var startTab = String(location.hash || "").replace("#","");
+if(startTab === "book") startBooking();
+else if(startTab === "mine" || startTab === "clinics") route(startTab);
+else renderHome();
+</script>
+</body>
+</html>
