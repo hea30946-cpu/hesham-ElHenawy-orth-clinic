@@ -231,8 +231,14 @@ function fmtDate(s){
   if(isNaN(d.getTime())) return s;
   return DAYS[d.getDay()]+" "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();
 }
+/* الأرقام العربية (٠-٩) والفارسية (۰-۹) تتحوّل لأرقام إنجليزية قبل أي فحص */
+function toAsciiDigits(s){
+  return String(s == null ? "" : s)
+    .replace(/[\u0660-\u0669]/g, function(c){ return String(c.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function(c){ return String(c.charCodeAt(0) - 0x06F0); });
+}
 function normPhone(raw){
-  var p = String(raw||"").replace(/[^\d+]/g,"");
+  var p = toAsciiDigits(raw).replace(/[^\d+]/g,"");
   if(p.indexOf("+20") === 0) p = "0" + p.slice(3);
   else if(p.indexOf("0020") === 0) p = "0" + p.slice(4);
   else if(p.indexOf("20") === 0 && p.length === 12) p = "0" + p.slice(2);
@@ -345,7 +351,7 @@ function submitRequest(){
   var b = branchById(state.branchId);
   var payload = {
     patient_name: state.name,
-    phone: state.phone,
+    phone: normPhone(state.phone),
     branch_id: Number(state.branchId),
     appointment_date: state.date
   };
@@ -686,15 +692,29 @@ function renderBook(){
     var ni = document.createElement("input");
     ni.type = "text"; ni.value = state.name; ni.placeholder = "الاسم بالكامل";
     ni.oninput = function(){ state.name = ni.value; checkReady(); };
+    ni.onblur = function(){ touched.name = true; checkReady(); };
     f1.appendChild(ni);
+    var nameErr = h("p","err");
+    nameErr.setAttribute("aria-live","polite");
+    f1.appendChild(nameErr);
     c3.appendChild(f1);
 
     var f2 = h("label","fld");
     f2.appendChild(h("span","", "رقم الموبايل"));
     var pi = document.createElement("input");
     pi.type = "tel"; pi.inputMode = "numeric"; pi.value = state.phone; pi.placeholder = "01xxxxxxxxx";
+    pi.dir = "ltr"; pi.style.textAlign = "left"; pi.autocomplete = "tel";
     pi.oninput = function(){ state.phone = pi.value; checkReady(); };
+    pi.onblur = function(){
+      var p = normPhone(pi.value);
+      if(validPhone(p)){ pi.value = p; state.phone = p; }
+      touched.phone = true;
+      checkReady();
+    };
     f2.appendChild(pi);
+    var phoneErr = h("p","err");
+    phoneErr.setAttribute("aria-live","polite");
+    f2.appendChild(phoneErr);
     c3.appendChild(f2);
 
     var f3 = h("label","fld");
@@ -704,9 +724,6 @@ function renderBook(){
     ti.oninput = function(){ state.note = ti.value; };
     f3.appendChild(ti);
     c3.appendChild(f3);
-
-    var err = h("p", "err", "اكتب الاسم ورقم موبايل صحيح");
-    c3.appendChild(err);
 
     var b3 = branchById(state.branchId);
     var sum = h("div","summary");
@@ -722,13 +739,10 @@ function renderBook(){
     var send3 = h("button","btn","");
     send3.textContent = "إرسال الطلب";
     send3.id = "sendBtn";
-    send3.disabled = !(state.name.trim().length > 2 && validPhone(normPhone(state.phone)));
     send3.onclick = function(){
       state.phone = normPhone(state.phone);
-      if(state.name.trim().length < 3 || !validPhone(state.phone)){
-        err.className = "err on";
-        return;
-      }
+      checkReady();
+      if(state.name.trim().length < 3 || !validPhone(state.phone)) return;
       send3.disabled = true;
       send3.textContent = "جاري الإرسال…";
       doSubmit();
@@ -736,12 +750,34 @@ function renderBook(){
     row3.appendChild(back3); row3.appendChild(send3);
     wrap.appendChild(row3);
 
-    function checkReady(){
-      var ok = state.name.trim().length > 2 && validPhone(normPhone(state.phone));
-      var btn = $("sendBtn");
-      if(btn) btn.disabled = !ok;
-      if(ok) err.className = "err";
+    var touched = {name:false, phone:false};
+    /* رسالة الموبايل: بتظهر أول ما الرقم يبقى غلط، وبتختفي أول ما يبقى صح */
+    function phoneMessage(){
+      var p = normPhone(state.phone);
+      if(validPhone(p)) return "";
+      if(p.replace(/\D/g,"").length !== 11)
+        return "رقم الموبايل لازم يكون 11 رقم، زي 01012345678.";
+      if(!/^01[0125]/.test(p))
+        return "رقم الموبايل لازم يبدأ بـ 010 أو 011 أو 012 أو 015 ويكون 11 رقم.";
+      return "رقم الموبايل مش صح. اكتبه 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.";
     }
+    function checkReady(){
+      var nameOk = state.name.trim().length > 2;
+      var phoneOk = validPhone(normPhone(state.phone));
+      send3.disabled = !(nameOk && phoneOk);
+
+      var pm = String(state.phone).trim() === "" ? "" : phoneMessage();
+      phoneErr.textContent = pm;
+      phoneErr.className = pm ? "err on" : "err";
+      pi.setAttribute("aria-invalid", pm ? "true" : "false");
+
+      var nameNeeded = !nameOk && (touched.name || String(state.name).trim() !== "" || (phoneOk && String(state.phone).trim() !== ""));
+      var nm = nameNeeded ? "اكتب اسم المريض بالكامل، 3 حروف على الأقل." : "";
+      nameErr.textContent = nm;
+      nameErr.className = nm ? "err on" : "err";
+      ni.setAttribute("aria-invalid", nm ? "true" : "false");
+    }
+    checkReady();
   }
 
   view.appendChild(wrap);
